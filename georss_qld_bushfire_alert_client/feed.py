@@ -15,15 +15,11 @@ URL: Final = "https://publiccontent-gis-psba-qld-gov-au.s3.amazonaws.com/content
 class QldBushfireAlertFeed(GeoRssFeed):
     """Qld Bushfire Alert feed."""
 
-    def __init__(
-        self,
-        home_coordinates: tuple[float, float],
-        filter_radius: float | None = None,
-        filter_categories: list[str] | None = None,
-    ):
-        """Initialise this service."""
-        super().__init__(home_coordinates, URL, filter_radius=filter_radius)
-        self._filter_categories: list[str] | None = filter_categories
+    def __init__(self, home_coordinates: tuple[float, float], filter_radius: (
+            float | None)=None, filter_categories: (list[str] | None)=None):
+            """Initialise this service."""
+            super().__init__(home_coordinates, filter_radius)
+            self._filter_categories = filter_categories
 
     def _new_entry(
         self, home_coordinates: tuple[float, float], rss_entry, global_data
