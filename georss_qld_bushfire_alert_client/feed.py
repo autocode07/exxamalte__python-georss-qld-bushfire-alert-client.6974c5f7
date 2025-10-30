@@ -38,7 +38,6 @@ class QldBushfireAlertFeed(GeoRssFeed):
 
     def _filter_entries(self, entries):
         """Filter the provided entries."""
-        entries = super()._filter_entries(entries)
         if self._filter_categories:
             return list(
                 filter(lambda entry: entry.category in self._filter_categories, entries)
